@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Улучшение изображений в браузере</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles/styles.css" />
+</head>
+<body>
+  <div class="bg-orbs" aria-hidden="true"></div>
+
+  <header class="header">
+    <h1 class="title">Свет, который <em>подбирает</em> сам себя</h1>
+    <p class="subtitle">Нейросеть анализирует фото прямо в браузере и выставляет яркость, контраст и цветность. Без серверов, без загрузок на сторону.</p>
+  </header>
+
+  <main class="container">
+    <section id="dropZone" class="uploader">
+      <input type="file" id="fileInput" accept=".jpg,.jpeg,.png,.bmp,.heic,.heif" hidden />
+      <div class="uploader__inner">
+        <div class="uploader__icon">✦</div>
+        <p class="uploader__title">Перетащите фото — или</p>
+        <button id="selectBtn" class="btn btn--accent" type="button">Выбрать изображение</button>
+        <p class="uploader__hint">JPG · PNG · BMP · HEIC · до 15 Мпк</p>
+      </div>
+    </section>
+
+    <p id="fileInfo" class="file-info" hidden></p>
+
+    <section id="stage" class="stage" hidden>
+      <div id="compare" class="compare">
+        <img id="afterImg" class="compare__base" alt="Обработанное изображение" />
+        <div id="beforeClip" class="compare__clip">
+          <img id="beforeImg" class="compare__overlay" alt="Исходное изображение" />
+        </div>
+        <div id="handle" class="compare__handle">
+          <span class="compare__grip">‹ ›</span>
+        </div>
+        <span class="compare__tag compare__tag--left">До</span>
+        <span class="compare__tag compare__tag--right">После</span>
+      </div>
+    </section>
+
+    <section id="params" class="params" hidden>
+      <div class="param">
+        <div class="param__head"><span>Яркость</span><b id="valBright">—</b></div>
+        <div class="param__track"><div id="barBright" class="param__fill"></div></div>
+      </div>
+      <div class="param">
+        <div class="param__head"><span>Контраст</span><b id="valContrast">—</b></div>
+        <div class="param__track"><div id="barContrast" class="param__fill"></div></div>
+      </div>
+      <div class="param">
+        <div class="param__head"><span>Цветность</span><b id="valSat">—</b></div>
+        <div class="param__track"><div id="barSat" class="param__fill"></div></div>
+      </div>
+    </section>
+
+    <section id="progressSection" class="progress" hidden>
+      <div class="progress__track"><div id="progressBar" class="progress__fill"></div></div>
+      <p id="statusText" class="progress__text">Ожидание…</p>
+    </section>
+
+    <section id="controls" class="controls" hidden>
+      <button id="processBtn" class="btn btn--accent" type="button">Улучшить</button>
+      <button id="cancelBtn" class="btn btn--ghost" type="button" disabled>Отменить</button>
+      <button id="downloadBtn" class="btn btn--outline" type="button" disabled>Скачать</button>
+    </section>
+  </main>
+
+  <footer class="footer">Обработка выполняется локально в вашем браузере · ML на TensorFlow.js</footer>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
