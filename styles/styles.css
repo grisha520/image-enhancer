@@ -1,13 +1,13 @@
 :root {
-  --bg: #f4efe6;
-  --ink: #1c1815;
-  --muted: #857c70;
-  --accent: #ff5a1f;
-  --accent-hover: #f24a12;
-  --accent-soft: #ffe3d6;
-  --card: #fffdf9;
-  --border: #e6ddce;
-  --shadow: 0 20px 50px -20px rgba(60, 40, 20, .35);
+  --bg: #eef4ef;
+  --ink: #14201a;
+  --muted: #6f8579;
+  --accent: #0fa968;
+  --accent-hover: #0c8f57;
+  --accent-soft: #cdeeda;
+  --card: #ffffff;
+  --border: #d8e6dd;
+  --shadow: 0 20px 50px -20px rgba(20, 60, 40, .30);
   --radius: 18px;
 }
 
@@ -28,8 +28,8 @@ body {
   inset: 0;
   z-index: -1;
   background:
-    radial-gradient(600px 400px at 12% 0%, rgba(255,90,31,.14), transparent 60%),
-    radial-gradient(700px 500px at 100% 20%, rgba(13,148,136,.12), transparent 55%);
+    radial-gradient(600px 400px at 12% 0%, rgba(15,169,104,.14), transparent 60%),
+    radial-gradient(700px 500px at 100% 20%, rgba(46,180,150,.12), transparent 55%);
   pointer-events: none;
 }
 
@@ -105,7 +105,7 @@ body {
 .btn--accent {
   background: var(--accent);
   color: #fff;
-  box-shadow: 0 10px 24px -8px rgba(255,90,31,.7);
+  box-shadow: 0 10px 24px -8px rgba(15,169,104,.6);
 }
 .btn--accent:hover:not(:disabled) { background: var(--accent-hover); }
 .btn--outline {
@@ -135,7 +135,7 @@ body {
   overflow: hidden;
   box-shadow: var(--shadow);
   user-select: none;
-  background: #ece5d8;
+  background: #e3ede6;
   line-height: 0;
   touch-action: none;
 }
@@ -179,7 +179,7 @@ body {
   font-size: 12px;
   font-weight: 600;
   color: #fff;
-  background: rgba(28,24,21,.6);
+  background: rgba(20,32,26,.62);
   padding: 4px 10px;
   border-radius: 999px;
   line-height: 1.4;
@@ -230,14 +230,14 @@ body {
 .progress { margin-top: 24px; }
 .progress__track {
   height: 8px;
-  background: #e7ddcd;
+  background: #dbe8e0;
   border-radius: 999px;
   overflow: hidden;
 }
 .progress__fill {
   height: 100%;
   width: 0%;
-  background: linear-gradient(90deg, var(--accent), #ff8a5c);
+  background: linear-gradient(90deg, var(--accent), #57d59d);
   transition: width .25s;
 }
 .progress__text {
